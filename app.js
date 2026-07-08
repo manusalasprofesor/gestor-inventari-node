@@ -6,6 +6,10 @@ const preus = [800, 25, 180, 45];
 // Importar prompt-sync
 const prompt = require('prompt-sync')();
 
+/**
+ * Muestra el menú de opciones en la consola y solicita una selección al usuario.
+ * @returns {number} La opción seleccionada por el usuario.
+ */
 function mostrarMenu(){
     console.log('\n==== Menú de Opciones ====');
     console.log('1. Afegir producte');
@@ -19,6 +23,10 @@ function mostrarMenu(){
     return Number(prompt('Elija una opción'));
 }
 
+/**
+ * Solicita los datos de un producto al usuario y lo añade al inventario.
+ * @returns {string} Mensaje indicando si el producto se añadió correctamente o si hubo un error.
+ */
 function afegirProducte(){
     let nom = prompt('Nom del producte: ')?.trim() ?? '';
     let stock = Number(prompt('Stock del producte: ')?.trim() ?? '');
@@ -37,7 +45,10 @@ function afegirProducte(){
     return 'Producte afegit correctament!';
 }
 
-
+/**
+ * Genera una lista de todos los productos del inventario con su stock y precio.
+ * @returns {string} Texto formateado con el inventario o un mensaje si está vacío.
+ */
 function mostrarInventari(){
     if (noms.length === 0) return 'Inventari buit';
 
@@ -48,6 +59,10 @@ function mostrarInventari(){
     return `==== LListat de productes ===\n${llistatProductes}`;
 }
 
+/**
+ * Busca un producto en el inventario por nombre.
+ * @returns {string} Mensaje indicando si el producto fue encontrado o no.
+ */
 function buscarProducte(){
     if (noms.length === 0) return 'Inventari buit';
 
@@ -64,7 +79,10 @@ function buscarProducte(){
     }
 }
 
-
+/**
+ * Devuelve los productos con stock inferior a 5.
+ * @returns {string} Texto con los productos de stock bajo o un mensaje si no hay ninguno.
+ */
 function mostrarStockBaix(){
     if (noms.length === 0) return 'Inventari buit';
 
@@ -78,7 +96,10 @@ function mostrarStockBaix(){
     return `==== Productes amb stock baix ===\n${productesStockBaix}`;
 }
 
-
+/**
+ * Aplica un descuento porcentual a todos los precios y devuelve el listado actualizado.
+ * @returns {string} Texto con el inventario con precios descontados o un mensaje de error.
+ */
 function aplicarDescompte(){
     let percentatge = Number(prompt('Percentatge de descompte')?.trim() ?? '');
 
@@ -95,6 +116,10 @@ function aplicarDescompte(){
     return `==== Llistat de productes amb descompte ====\n${llistatDescompte}`;
 }
 
+/**
+ * Elimina un producto del inventario según la posición indicada por el usuario.
+ * @returns {string} Mensaje indicando si el producto fue eliminado o si la posición no es válida.
+ */
 function eliminarProducte(){
     console.log(mostrarInventari());
 
@@ -115,6 +140,10 @@ function eliminarProducte(){
     }
 }
 
+/**
+ * Bucle principal de la aplicación que muestra el menú y ejecuta la acción seleccionada.
+ * @returns {boolean|undefined} Retorna false cuando el usuario decide salir, de lo contrario continúa la ejecución.
+ */
 function main(){
     let opcio, resultat;
 
